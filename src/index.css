@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root[data-theme="light"], :root {
+  --bg-primary: #F4F6F3;
+  --bg-secondary: #E8EDE7;
+  --text-primary: #1E2623;
+  --text-muted: #6A7570;
+  --accent: #4A675E;
+  --accent2: #8AA199;
+  --border: #D9E2D8;
+  --card-bg: #FFFFFF;
+  --shadow: 0 4px 6px -1px rgba(74, 103, 94, 0.1), 0 2px 4px -2px rgba(74, 103, 94, 0.06);
+}
+
+:root[data-theme="dark"] {
+  --bg-primary: #1E2623;
+  --bg-secondary: #2C3330;
+  --text-primary: #F4F6F3;
+  --text-muted: #BFC9BE;
+  --accent: #8AA199;
+  --accent2: #4A675E;
+  --border: #3D4743;
+  --card-bg: #2C3330;
+  --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+:root[data-theme="balanced"] {
+  --bg-primary: #E8EDE7;
+  --bg-secondary: #F4F6F3;
+  --text-primary: #1E2623;
+  --text-muted: #6A7570;
+  --accent: #4A675E;
+  --accent2: #2C3330;
+  --border: #BFC9BE;
+  --card-bg: #F9FBF9;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .report-container {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+  .glass, .bg-[var(--bg-secondary)], .bg-[var(--card-bg)], .bg-[var(--bg-primary)] {
+    background: white !important;
+    backdrop-filter: none !important;
+    border: 1px solid #eee !important;
+    box-shadow: none !important;
+  }
+  h1, h2, h3, h4, .text-[var(--text-primary)], .text-white {
+    color: black !important;
+  }
+  .text-[var(--text-muted)], .text-white/40, .text-white/60 {
+    color: #666 !important;
+  }
+  .recharts-cartesian-grid-horizontal line {
+    stroke: #eee !important;
+  }
+}
+
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+}
+
+.markdown-body {
+  line-height: 1.6;
+}
+
+/* PDF rendering mode */
+.pdf-rendering {
+  background: white !important;
+  color: black !important;
+  border-radius: 0 !important;
+}
+.pdf-rendering * {
+  color: inherit;
+}
+.pdf-rendering .bg-\[var\(--bg-secondary\)\],
+.pdf-rendering .bg-\[var\(--card-bg\)\] {
+  background: #f8f8f8 !important;
+}
+.pdf-rendering .text-\[var\(--text-primary\)\] {
+  color: #111 !important;
+}
+.pdf-rendering .text-\[var\(--text-muted\)\] {
+  color: #666 !important;
+}
+.pdf-rendering .text-\[var\(--accent\)\] {
+  color: #4A675E !important;
+}
